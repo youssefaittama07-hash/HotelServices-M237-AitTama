@@ -216,6 +216,26 @@ class ReservationServiceTest {
         assertFalse(resultat);
     }
 
+    @Test
+    @DisplayName("Consulter et annuler fonctionnent avec une nouvelle instance String de l'identifiant")
+    void consulterEtAnnulerAvecNouvelleInstanceStringFonctionnent() {
+        // Arrange
+        Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
+        String idCopie = new String(reservation.getId());
+
+        // Act
+        Reservation trouvee = service.consulter(idCopie, "C01", false);
+        boolean annulee = service.annuler(idCopie, "C01", false);
+
+        // Assert
+        assertAll(
+                () -> assertSame(reservation, trouvee),
+                () -> assertEquals(LocalDate.of(2027, 6, 5), trouvee.getArrivee()),
+                () -> assertEquals(LocalDate.of(2027, 6, 10), trouvee.getDepart()),
+                () -> assertTrue(annulee)
+        );
+    }
+
     private Demande demande(int jourArrivee, int jourDepart, int personnes) {
         return new Demande(LocalDate.of(2027, 6, jourArrivee),
                 LocalDate.of(2027, 6, jourDepart), personnes);

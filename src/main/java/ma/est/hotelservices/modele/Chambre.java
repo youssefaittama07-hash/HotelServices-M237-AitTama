@@ -5,15 +5,18 @@ public class Chambre {
     private final String numero;
     private final int capacite;
 
+    /** Crée une chambre avec son numéro et sa capacité maximale. */
     public Chambre(String numero, int capacite) {
         this.numero = numero;
         this.capacite = capacite;
     }
 
+    /** Retourne le numéro identifiant la chambre. */
     public String getNumero() {
         return numero;
     }
 
+    /** Retourne la capacité maximale de la chambre. */
     public int getCapacite() {
         return capacite;
     }
